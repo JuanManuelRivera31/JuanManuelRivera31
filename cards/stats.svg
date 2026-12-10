@@ -2,8 +2,8 @@
 <rect x="0.5" y="0.5" width="494" height="194" rx="10" fill="#07100b" stroke="#1d3b2a"/>
 <text x="25" y="36" font-size="18" font-weight="600" fill="#3fb950">Activity</text>
 <text x="470" y="36" text-anchor="end" font-size="10.5" fill="#8b949e">updated Dec 10, 2026</text>
-<text x="25" y="68" font-size="13.5" fill="#e6edf3">Contributions · last 12 months</text><text x="292" y="68" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">467</text>
-<text x="25" y="89" font-size="13.5" fill="#e6edf3">Commits · all time</text><text x="292" y="89" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">521</text>
+<text x="25" y="68" font-size="13.5" fill="#e6edf3">Contributions · last 12 months</text><text x="292" y="68" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">483</text>
+<text x="25" y="89" font-size="13.5" fill="#e6edf3">Commits · all time</text><text x="292" y="89" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">537</text>
 <text x="25" y="110" font-size="13.5" fill="#e6edf3">Pull requests · all time</text><text x="292" y="110" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">0</text>
 <text x="25" y="131" font-size="13.5" fill="#e6edf3">Code reviews · all time</text><text x="292" y="131" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">0</text>
 <text x="25" y="152" font-size="13.5" fill="#e6edf3">Repos with commits · 12 months</text><text x="292" y="152" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">17</text>
@@ -32,7 +32,7 @@
 <text x="443.5" y="170" text-anchor="middle" font-size="8.5" fill="#8b949e">O</text>
 <rect x="452" y="74" width="9" height="82" rx="2" fill="#3fb950"><title>Nov: 341</title><animate attributeName="height" values="0;0;82" keyTimes="0;0.4815;1" dur="1.35s" fill="freeze"/><animate attributeName="y" values="156;156;74" keyTimes="0;0.4815;1" dur="1.35s" fill="freeze"/></rect>
 <text x="456.5" y="170" text-anchor="middle" font-size="8.5" fill="#8b949e">N</text>
-<rect x="465" y="151" width="9" height="5" rx="2" fill="#7ee787"><title>Dec: 21</title><animate attributeName="height" values="0;0;5" keyTimes="0;0.5;1" dur="1.4s" fill="freeze"/><animate attributeName="y" values="156;156;151" keyTimes="0;0.5;1" dur="1.4s" fill="freeze"/></rect>
+<rect x="465" y="147.1" width="9" height="8.9" rx="2" fill="#7ee787"><title>Dec: 37</title><animate attributeName="height" values="0;0;8.9" keyTimes="0;0.5;1" dur="1.4s" fill="freeze"/><animate attributeName="y" values="156;156;147.1" keyTimes="0;0.5;1" dur="1.4s" fill="freeze"/></rect>
 <text x="469.5" y="170" text-anchor="middle" font-size="8.5" fill="#8b949e">D</text>
 
 </svg>
