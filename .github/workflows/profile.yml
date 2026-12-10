@@ -1,0 +1,79 @@
+name: Update profile cards
+
+# Rebuilds the live images of the profile README (stats, streak, languages and the
+# contribution snake) and commits them to cards/ when they change. Free on public
+# repositories; uses only the workflow's own token.
+
+on:
+  schedule:
+    - cron: "41 */6 * * *" # every 6 hours (UTC)
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write # commit the cards
+  actions: write # keep the schedule from being paused, see the last step
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Stats, streak and language cards
+        env:
+          # The workflow's own token is enough. To also count private repositories
+          # that GitHub hides from it, add a METRICS_TOKEN secret (optional).
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: node scripts/generate-stats.mjs dist
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#0d1117&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
+
+      - name: Snake follows light and dark mode
+        run: node scripts/snake-dark-mode.mjs dist/snake.svg
+
+      - name: Commit the cards if they changed
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          mkdir -p cards
+          cp dist/*.svg cards/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards
+          if git diff --cached --quiet; then
+            echo "Cards unchanged."
+            exit 0
+          fi
+          git commit -m "Update profile cards"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+
+      # GitHub pauses scheduled workflows after 60 days without activity in the
+      # repository. Re-enabling it on every scheduled run keeps the cards fresh.
+      - name: Keep the schedule active
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api --method PUT "repos/$REPO/actions/workflows/profile.yml/enable"
