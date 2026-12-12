@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="494" height="194" rx="10" fill="#07100b" stroke="#1d3b2a"/>
 <text x="25" y="36" font-size="18" font-weight="600" fill="#3fb950">Activity</text>
-<text x="470" y="36" text-anchor="end" font-size="10.5" fill="#8b949e">updated Dec 11, 2026</text>
+<text x="470" y="36" text-anchor="end" font-size="10.5" fill="#8b949e">updated Dec 12, 2026</text>
 <text x="25" y="68" font-size="13.5" fill="#e6edf3">Contributions · last 12 months</text><text x="292" y="68" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">483</text>
 <text x="25" y="89" font-size="13.5" fill="#e6edf3">Commits · all time</text><text x="292" y="89" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">537</text>
 <text x="25" y="110" font-size="13.5" fill="#e6edf3">Pull requests · all time</text><text x="292" y="110" text-anchor="end" font-size="13.5" font-weight="700" fill="#e6edf3">0</text>
